@@ -1,0 +1,66 @@
+name: Verify Schmidt ranks
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Elan and run the pinned build
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          tar xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          bash verify.sh
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check Palomar source layout, metadata and license
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-jsonschema
+          fetch_snapshot() {
+            local dest="$RUNNER_TEMP/$1"
+            git init --quiet "$dest"
+            git -C "$dest" remote add origin "https://github.com/$2.git"
+            git -C "$dest" config remote.origin.promisor true
+            git -C "$dest" config remote.origin.partialclonefilter blob:none
+            git -C "$dest" fetch --depth=1 --filter=blob:none origin "$3"
+            git -C "$dest" checkout FETCH_HEAD -- "$4"
+          }
+          fetch_snapshot template PalomarRegistry/PalomarTemplate 40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6 scripts/check-lean-sources.py
+          mkdir -p scripts
+          cp "$RUNNER_TEMP/template/scripts/check-lean-sources.py" scripts/
+          python3 scripts/check-lean-sources.py
+          fetch_snapshot metadata mathlib-initiative/formalization.yaml 99c678e569c7c4c0772db297c5ddd5e4c9b6322e schema/v0.4.schema.json
+          cp "$RUNNER_TEMP/metadata/schema/v0.4.schema.json" "$RUNNER_TEMP/schema.json"
+          /usr/bin/python3 -I - "$RUNNER_TEMP/schema.json" <<'PY'
+          import json,sys,pathlib,jsonschema
+          metadata=json.load(open('formalization.yaml'))
+          jsonschema.Draft7Validator(json.load(open(sys.argv[1]))).validate(metadata)
+          assert metadata['project']['license']=='Apache-2.0'
+          assert 'Apache License' in pathlib.Path('LICENSE').read_text()
+          config=json.load(open('comparator.json'))
+          assert {x['lean'] for x in metadata['alignment']['statements']}==set(config['theorem_names'])
+          assert len(config['theorem_names'])==8
+          print('Validated all eight declarations, the metadata schema and the Apache-2.0 identifier')
+          PY
+      - name: Reproduce the finite-field calculations
+        run: |
+          python3 checks/check.py | tee actual.txt
+          diff -u checks/checks.txt actual.txt
