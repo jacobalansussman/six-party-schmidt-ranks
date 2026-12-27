@@ -1,6 +1,6 @@
 # Rank transfer in two orders of contraction
 
-Companion Lean project for [*Intermediate spaces and sharp local bounds for six-party Schmidt ranks*](https://github.com/jacobalansussman/six-party-schmidt-ranks/blob/main/paper/main.tex) by Jacob A. Sussman. The formal result concerns the linear maps underlying two tensor flattenings. The unrestricted exponent-four inequality remains open.
+Companion Lean project for [*Intermediate spaces and sharp local bounds for six-party Schmidt ranks*](https://github.com/jacobalansussman/six-party-schmidt-ranks/blob/main/paper/main.tex) by Jacob Sussman. The formal result concerns the linear maps underlying two tensor flattenings. The unrestricted exponent-four inequality remains open.
 
 Take linear maps over a field with finite-dimensional intermediate space $V$. The map $Z$ out of $V$ acts independently on each coordinate of a finite family. For $A$ into $V^I$ and $B$ into $V^J$, write $r$ for rank and $Z^{[I]}$ for the coordinatewise map. Then
 
@@ -38,4 +38,4 @@ Run `python3 checks/check.py` and compare the result with [checks/checks.txt](ch
 
 ## Authorship and licensing
 
-Jacob A. Sussman directed the project. ChatGPT drafted the Lean proofs, code and exposition. No independent peer review is claimed. The software and project files in this verification snapshot are distributed under [Apache-2.0](LICENSE). The separately linked manuscript is outside this grant. See [NOTICE](NOTICE) for attribution.
+Jacob Sussman directed the project. ChatGPT drafted the Lean proofs, code and exposition. No independent peer review is claimed. The software and project files in this verification snapshot are distributed under [Apache-2.0](LICENSE). The separately linked manuscript is outside this grant. See [NOTICE](NOTICE) for attribution.

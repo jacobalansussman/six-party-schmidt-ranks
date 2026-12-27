@@ -4,11 +4,11 @@
     "name": "Rank transfer in two orders of contraction",
     "description": "Two compositions use repeated copies of the same finite-dimensional linear map. The number of dimensions lost in one composition is bounded by the unused intermediate dimension in the other, with the two spectator multiplicities accounted for. At full rank this determines the alternate rank exactly after an arbitrary linear reshaping. A separate numerical lemma bounds the smaller of two local comparisons in the full-pair case.",
     "authors": [
-      "Jacob A. Sussman"
+      "Jacob Sussman"
     ],
     "license": "Apache-2.0",
     "responsible_maintainers": [
-      "Jacob A. Sussman"
+      "Jacob Sussman"
     ]
   },
   "classification": {
@@ -25,7 +25,7 @@
     {
       "title": "Intermediate spaces and sharp local bounds for six-party Schmidt ranks",
       "authors": [
-        "Jacob A. Sussman"
+        "Jacob Sussman"
       ],
       "type": "research manuscript",
       "location": "https://github.com/jacobalansussman/six-party-schmidt-ranks/blob/main/paper/main.tex",
@@ -62,7 +62,7 @@
       }
     ],
     "spend_usd": "not tracked",
-    "notes": "Jacob A. Sussman directed the mathematical project and requested the formalization. ChatGPT produced the Lean implementation and the accompanying manuscript draft. No independent human proof audit is represented."
+    "notes": "Jacob Sussman directed the mathematical project and requested the formalization. ChatGPT produced the Lean implementation and the accompanying manuscript draft. No independent human proof audit is represented."
   },
   "fidelity": {
     "divergences": "The formal statements generalize the reshaping to any linear equivalence and treat the two input maps abstractly. The mathematical identification with the six-party tensor and the broader implications in the paper are not formalized."
