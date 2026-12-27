@@ -1,0 +1,6 @@
+Six-party Schmidt ranks
+Copyright 2026 Jacob A. Sussman
+
+The Apache License 2.0 in LICENSE covers the software, including the Lean formalization, verification programs and supporting configuration. The research article, its TeX source and the accompanying research notes are separate works outside that grant.
+
+The Lake configuration and dependency pins are adapted from the Palomar starter project (https://github.com/PalomarRegistry/PalomarTemplate, revision 40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6). The project name and build targets were changed for this development. The original template is distributed under the Apache License 2.0.

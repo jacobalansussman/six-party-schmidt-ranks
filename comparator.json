@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SchmidtRoutes.loss",
+    "SchmidtRoutes.kernelCopies",
+    "SchmidtRoutes.twoOrders",
+    "SchmidtRoutes.saturation",
+    "SchmidtRoutes.reshapedRank",
+    "SchmidtRoutes.routeBound",
+    "SchmidtRoutes.oneMinimum",
+    "SchmidtRoutes.sharpBound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
