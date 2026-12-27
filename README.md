@@ -1,6 +1,26 @@
-# Rank transfer in two orders of contraction
+# Six-party Schmidt ranks
 
-Companion Lean project for [*Intermediate spaces and sharp local bounds for six-party Schmidt ranks*](https://github.com/jacobalansussman/six-party-schmidt-ranks/blob/main/paper/main.tex) by Jacob A. Sussman. The formal result concerns the linear maps underlying two tensor flattenings. The unrestricted exponent-four inequality remains open.
+**Intermediate spaces and sharp local bounds for six-party Schmidt ranks**  
+Jacob A. Sussman · December 2026
+
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Prior work and novelty](paper/Novelty.md) · [Submission record](submissions/README.md)
+
+For a six-party tensor, let $r_I$ be its flattening rank at the cut separating $I$ from its complement. We investigate the proposed inequality
+
+$$
+r_{ABC}^4\le r_{AD}r_{BC}r_{EF}r_{ABE}r_{ABF}r_{ACE}r_{ACF}.
+$$
+
+**The general inequality remains open.** Theorem 9 constructs invertible tensors of equal local dimension $n=q^4$ for which the ratio of the two sides tends to one, while all four local comparison ratios grow as $(1+o(1))n$. The manuscript also describes the structure forced by minimal intermediate dimensions.
+
+| Material | Contents |
+|---|---|
+| [Hexagon](submissions/Schmidt-Hexagon.zip) | Self-contained pdfLaTeX manuscript |
+| [Palomar](https://github.com/jacobalansussman/six-party-schmidt-ranks/tree/cabcf0c91f98f0634d7e32a13f6879fdacc7da9e) | Licensed project at the fixed verification commit [`cabcf0c91f`](https://github.com/jacobalansussman/six-party-schmidt-ranks/actions/runs/52150316660) |
+| [Prove2Me](submissions/Schmidt-Prove2Me.zip) | Definition, eight theorem statements and solutions, dependency order, metadata and extracted types |
+| [Exact computations](checks/check.py) | Finite-field calculations and [expected output](checks/checks.txt) |
+
+## What Lean verifies
 
 Take linear maps over a field with finite-dimensional intermediate space $V$. The map $Z$ out of $V$ acts independently on each coordinate of a finite family. For $A$ into $V^I$ and $B$ into $V^J$, write $r$ for rank and $Z^{[I]}$ for the coordinatewise map. Then
 
@@ -36,6 +56,13 @@ The project root contains the complete formalization, its statement mirror and t
 
 Run `python3 checks/check.py` and compare the result with [checks/checks.txt](checks/checks.txt). The test uses only the Python standard library and exact arithmetic over a finite field or the rationals.
 
-## Authorship and licensing
 
-Jacob A. Sussman directed the project. ChatGPT drafted the Lean proofs, code and exposition. No independent peer review is claimed. The software and project files in this verification snapshot are distributed under [Apache-2.0](LICENSE). The separately linked manuscript is outside this grant. See [NOTICE](NOTICE) for attribution.
+To reproduce the Prove2Me files, use `bash stage-prove2me.sh /tmp/schmidt-fresh` with an unused destination, then `python3 archive_check.py /tmp/schmidt-fresh/Schmidt-Prove2Me.zip`. This runs against Lean 4.33.1 and the separate Mathlib pin described in [Prove2Me.md](Prove2Me.md). The script makes no publication requests.
+
+To rebuild the paper, run `pdflatex -no-shell-escape -halt-on-error main.tex` three times in the paper directory. The [checksums](submissions/SHA256SUMS) cover the distributed files. [Continuous verification](https://github.com/jacobalansussman/six-party-schmidt-ranks/actions/workflows/schmidt.yml) checks the Lean project, exact computations, typeset article and both submission bundles.
+
+## Authorship and rights
+
+Jacob A. Sussman directed the research. OpenAI's ChatGPT assisted with the proofs, implementation, literature review and manuscript. No independent peer review or venue acceptance is claimed.
+
+[Apache-2.0](LICENSE) applies to the software and formalization. See [NOTICE](NOTICE) for attribution. The paper, its source and accompanying research notes are separate works outside this software license.
